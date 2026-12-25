@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mandala's Srimantham Ceremony of Niharika</title>
+  <style>
+    /* =========================================================================
+       RESET & DESIGN TOKENS
+       Self-contained serif typography stack (zero external dependencies)
+       ========================================================================= */
+    :root {
+      --bg-ivory: #fbf6f0;
+      --bg-cream: #f4ebe0;
+      --emerald: #274435;
+      --emerald-soft: #4e6e5d;
+      --rosegold: #c48d73;
+      --rosegold-dark: #9e674f;
+      --blush: #e8a0a4;
+      --blush-light: #f9dfe0;
+      --gold: #d49d46;
+      --gold-light: #fae39c;
+      --text-body: #3e4a43;
+      --font-serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-ivory);
+      color: var(--emerald);
+      font-family: var(--font-serif);
+      overflow-x: hidden;
+    }
+
+    /* Soft textured ivory/cream botanical backdrop */
+    body {
+      background-color: var(--bg-ivory);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(232, 160, 164, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(196, 141, 115, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.72) 0%, transparent 72%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 12px 32px;
+    }
+
+    /* =========================================================================
+       FLOATING PETALS LAYER
+       ========================================================================= */
+    #petals-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .floating-petal {
+      position: absolute;
+      top: -40px;
+      pointer-events: none;
+      opacity: 0;
+      animation-name: fallAndSway;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes fallAndSway {
+      0% {
+        transform: translateY(-40px) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.85;
+      }
+      50% {
+        transform: translateY(52vh) translateX(26px) rotate(180deg);
+        opacity: 0.8;
+      }
+      88% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(108vh) translateX(-18px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* =========================================================================
+       WELCOME PORTAL OVERLAY
+       Android-safe transition using opacity + visibility + pointer-events
+       ========================================================================= */
+    #portal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: var(--bg-ivory);
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(232, 160, 164, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(196, 141, 115, 0.2) 0%, transparent 50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.85s ease, visibility 0.85s ease;
+    }
+
+    #portal-overlay.portal-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .portal-card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      background: rgba(255, 253, 249, 0.96);
+      border: 1.5px solid rgba(196, 141, 115, 0.75);
+      border-radius: 26px;
+      padding: 40px 26px 36px;
+      text-align: center;
+      box-shadow:
+        0 20px 50px rgba(158, 103, 79, 0.16),
+        inset 0 0 0 6px rgba(251, 246, 240, 0.9),
+        inset 0 0 0 7px rgba(196, 141, 115, 0.35);
+    }
+
+    /* Corner filigree accents on welcome card */
+    .portal-corner {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-color: var(--rosegold);
+      border-style: solid;
+      pointer-events: none;
+      opacity: 0.75;
+    }
+    .pc-tl { top: 14px; left: 14px; border-width: 2px 0 0 2px; border-radius: 8px 0 0 0; }
+    .pc-tr { top: 14px; right: 14px; border-width: 2px 2px 0 0; border-radius: 0 8px 0 0; }
+    .pc-bl { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; border-radius: 0 0 0 8px; }
+    .pc-br { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; border-radius: 0 0 8px 0; }
+
+    .bud-wrap {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 18px;
+      animation: budBreath 3s ease-in-out infinite;
+    }
+
+    @keyframes budBreath {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(212, 157, 70, 0.25)); }
+      50% { transform: scale(1.05); filter: drop-shadow(0 0 20px rgba(232, 160, 164, 0.55)); }
+    }
+
+    .portal-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--rosegold-dark);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .portal-title {
+      font-size: 26px;
+      line-height: 1.3;
+      color: var(--emerald);
+      font-weight: bold;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .portal-name {
+      font-style: italic;
+      font-size: 22px;
+      color: var(--rosegold-dark);
+      margin-bottom: 28px;
+    }
+
+    /* Prominent Android-safe Open Button */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 14px 34px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #d39c82 0%, #c48d73 48%, #a66c53 100%);
+      color: #ffffff;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: bold;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 10px 24px rgba(166, 108, 83, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.96);
+      box-shadow: 0 5px 14px rgba(166, 108, 83, 0.35);
+    }
+
+    .portal-hint {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      color: var(--emerald-soft);
+      margin-top: 18px;
+      letter-spacing: 0.03em;
+    }
+
+    /* =========================================================================
+       MAIN INVITATION CARD
+       ========================================================================= */
+    .card-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(180deg, #fffdf9 0%, #fbf6f0 100%);
+      border-radius: 28px;
+      border: 1px solid rgba(196, 141, 115, 0.45);
+      box-shadow: 0 24px 60px rgba(39, 68, 53, 0.14);
+      overflow: hidden;
+      padding-bottom: 24px;
+    }
+
+    /* Ornate geometric rose-gold arch SVG layer */
+    .arch-svg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .draw-arch {
+      stroke-dasharray: 2200;
+      stroke-dashoffset: 2200;
+      transition: stroke-dashoffset 2.4s cubic-bezier(0.37, 0, 0.63, 1);
+    }
+    .invite-active .draw-arch {
+      stroke-dashoffset: 0;
+    }
+    .invite-active .draw-arch-delay {
+      transition-delay: 0.25s;
+    }
+
+    /* Top botanical vines & flowers */
+    .top-botanicals {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 8px 4px 0;
+    }
+
+    .vine-stroke {
+      stroke-dasharray: 700;
+      stroke-dashoffset: 700;
+      transition: stroke-dashoffset 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .invite-active .vine-stroke {
+      stroke-dashoffset: 0;
+    }
+    .invite-active .vine-d1 { transition-delay: 0.15s; }
+    .invite-active .vine-d2 { transition-delay: 0.4s; }
+    .invite-active .vine-d3 { transition-delay: 0.65s; }
+
+    /* Blooming leaves, roses & jasmine */
+    .bloom {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0);
+      opacity: 0;
+      transition: transform 0.95s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.7s ease;
+    }
+    .invite-active .bloom {
+      transform: scale(1);
+      opacity: 1;
+    }
+    .invite-active .bd-1 { transition-delay: 0.55s; }
+    .invite-active .bd-2 { transition-delay: 0.85s; }
+    .invite-active .bd-3 { transition-delay: 1.15s; }
+    .invite-active .bd-4 { transition-delay: 1.45s; }
+    .invite-active .bd-5 { transition-delay: 1.75s; }
+
+    /* Side vines climbing up */
+    .side-vine-left, .side-vine-right {
+      position: absolute;
+      top: 120px;
+      bottom: 100px;
+      width: 44px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .side-vine-left { left: 0; }
+    .side-vine-right { right: 0; }
+
+    /* =========================================================================
+       CENTERPIECE SACRED LOTUS OPENING
+       ========================================================================= */
+    .lotus-stage {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: center;
+      margin-top: -54px;
+      margin-bottom: 4px;
+    }
+
+    .lotus-petal {
+      transform-origin: 110px 118px;
+      transition: transform 1.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.2s ease;
+      opacity: 0.85;
+    }
+
+    .lp-l3 { transform: rotate(-6deg) scaleY(0.84); }
+    .lp-r3 { transform: rotate(6deg) scaleY(0.84); }
+    .lp-l2 { transform: rotate(-4deg) scaleY(0.9); }
+    .lp-r2 { transform: rotate(4deg) scaleY(0.9); }
+    .lp-l1 { transform: rotate(-2deg); }
+    .lp-r1 { transform: rotate(2deg); }
+    .lp-c  { transform: scale(0.92); }
+
+    .invite-active .lp-l3 { transform: rotate(-58deg) scaleY(1); transition-delay: 0.8s; opacity: 1; }
+    .invite-active .lp-r3 { transform: rotate(58deg) scaleY(1); transition-delay: 0.8s; opacity: 1; }
+    .invite-active .lp-l2 { transform: rotate(-36deg) scaleY(1); transition-delay: 1.05s; opacity: 1; }
+    .invite-active .lp-r2 { transform: rotate(36deg) scaleY(1); transition-delay: 1.05s; opacity: 1; }
+    .invite-active .lp-l1 { transform: rotate(-17deg) scaleY(1.02); transition-delay: 1.3s; opacity: 1; }
+    .invite-active .lp-r1 { transform: rotate(17deg) scaleY(1.02); transition-delay: 1.3s; opacity: 1; }
+    .invite-active .lp-c  { transform: scale(1.06); transition-delay: 1.5s; opacity: 1; }
+
+    .lotus-halo {
+      transform-origin: 110px 88px;
+      transform: scale(0.3);
+      opacity: 0;
+      transition: transform 2s ease 1s, opacity 2s ease 1s;
+    }
+    .invite-active .lotus-halo {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    /* =========================================================================
+       INVITATION TYPOGRAPHY & STAGGERED REVEAL
+       ========================================================================= */
+    .invite-content {
+      position: relative;
+      z-index: 4;
+      padding: 0 28px;
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .invite-active .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .invite-active .r1 { transition-delay: 1.2s; }
+    .invite-active .r2 { transition-delay: 1.45s; }
+    .invite-active .r3 { transition-delay: 1.7s; }
+    .invite-active .r4 { transition-delay: 1.95s; }
+    .invite-active .r5 { transition-delay: 2.2s; }
+    .invite-active .r6 { transition-delay: 2.45s; }
+    .invite-active .r7 { transition-delay: 2.7s; }
+    .invite-active .r8 { transition-delay: 2.95s; }
+
+    .brand-header {
+      font-size: 26px;
+      letter-spacing: 0.16em;
+      color: var(--emerald);
+      font-weight: bold;
+    }
+
+    .welcome-line {
+      font-style: italic;
+      font-size: 22px;
+      color: var(--rosegold-dark);
+      margin-top: 4px;
+      margin-bottom: 14px;
+    }
+
+    .event-title {
+      font-size: 21px;
+      letter-spacing: 0.12em;
+      color: var(--rosegold-dark);
+      font-weight: bold;
+      line-height: 1.35;
+    }
+
+    .of-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 10px 0;
+      color: var(--emerald-soft);
+      font-style: italic;
+      font-size: 16px;
+      letter-spacing: 0.14em;
+    }
+    .of-divider .line {
+      width: 42px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--rosegold), transparent);
+    }
+
+    .honoree-name {
+      font-size: 40px;
+      letter-spacing: 0.16em;
+      color: var(--emerald);
+      font-weight: bold;
+      margin: 4px 0 8px;
+      text-shadow: 0 2px 12px rgba(212, 157, 70, 0.15);
+    }
+
+    .flourish {
+      display: flex;
+      justify-content: center;
+      margin: 12px 0 16px;
+    }
+
+    .blessing-text {
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--text-body);
+      max-width: 340px;
+      margin: 0 auto 22px;
+    }
+
+    .section-tag {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .section-tag .line {
+      width: 28px;
+      height: 1px;
+      background-color: rgba(196, 141, 115, 0.65);
+    }
+    .section-tag span {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rosegold-dark);
+      font-weight: 700;
+    }
+
+    .hosts-block {
+      margin-bottom: 22px;
+    }
+    .hosts-line {
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 0.06em;
+      color: var(--emerald);
+      line-height: 1.75;
+    }
+
+    .venue-box {
+      background: rgba(244, 235, 224, 0.72);
+      border: 1px solid rgba(196, 141, 115, 0.42);
+      border-radius: 18px;
+      padding: 16px 16px;
+      margin-bottom: 22px;
+    }
+    .venue-name {
+      font-size: 16px;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+      color: var(--emerald);
+      line-height: 1.45;
+    }
+    .venue-sub {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--emerald-soft);
+      margin-top: 6px;
+    }
+
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 310px;
+      min-height: 48px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2e513f 0%, #274435 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      box-shadow: 0 10px 22px rgba(39, 68, 53, 0.24);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .map-link:active {
+      transform: scale(0.97);
+    }
+
+    .replay-btn {
+      display: inline-block;
+      margin-top: 14px;
+      background: none;
+      border: none;
+      color: var(--rosegold-dark);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      padding: 8px 12px;
+      touch-action: manipulation;
+    }
+
+    /* =========================================================================
+       BRASS OIL DIYAS (BOTTOM CORNERS)
+       ========================================================================= */
+    .bottom-diyas {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 24px;
+      margin-top: 10px;
+    }
+
+    .diya-unit {
+      width: 68px;
+      height: 76px;
+    }
+
+    .flame-group {
+      transform-origin: 34px 36px;
+      transform: scale(0);
+      opacity: 0;
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 1.9s, opacity 0.7s ease 1.9s;
+    }
+    .invite-active .flame-group {
+      transform: scale(1);
+      opacity: 1;
+      animation: diyaFlicker 1.6s ease-in-out infinite alternate 2.6s;
+    }
+
+    .flame-aura {
+      opacity: 0;
+      transform-origin: 34px 26px;
+      transition: opacity 1.3s ease 2s;
+    }
+    .invite-active .flame-aura {
+      opacity: 1;
+      animation: auraPulse 2.2s ease-in-out infinite alternate 2.6s;
+    }
+
+    @keyframes diyaFlicker {
+      0% { transform: scale(1, 1) rotate(-1.5deg); }
+      50% { transform: scale(1.06, 0.94) rotate(1.5deg); }
+      100% { transform: scale(0.97, 1.07) rotate(-1deg); }
+    }
+
+    @keyframes auraPulse {
+      0% { opacity: 0.65; transform: scale(0.94); }
+      100% { opacity: 1; transform: scale(1.12); }
+    }
+
+    /* Responsive adjustments for smaller Android screens */
+    @media (max-width: 380px) {
+      .invite-content { padding: 0 20px; }
+      .honoree-name { font-size: 34px; }
+      .event-title { font-size: 18px; }
+      .brand-header { font-size: 22px; }
+      .blessing-text { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating flower petals layer -->
+  <div id="petals-layer" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       1. WELCOME PORTAL OVERLAY
+       ========================================================================= -->
+  <div id="portal-overlay" role="dialog" aria-modal="true" aria-label="Open Invitation">
+    <div class="portal-card">
+      <div class="portal-corner pc-tl"></div>
+      <div class="portal-corner pc-tr"></div>
+      <div class="portal-corner pc-bl"></div>
+      <div class="portal-corner pc-br"></div>
+
+      <!-- Closed Lotus Bud SVG -->
+      <div class="bud-wrap">
+        <svg viewBox="0 0 120 120" width="112" height="112" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="portalBudGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f9dfe0" />
+              <stop offset="60%" stop-color="#e8a0a4" />
+              <stop offset="100%" stop-color="#c48d73" />
+            </linearGradient>
+          </defs>
+          <!-- Base leaves -->
+          <path d="M60 95 C38 95, 24 80, 34 73 C44 73, 52 84, 60 95Z" fill="#4e6e5d" opacity="0.85" />
+          <path d="M60 95 C82 95, 96 80, 86 73 C76 73, 68 84, 60 95Z" fill="#4e6e5d" opacity="0.85" />
+          <!-- Closed bud petals -->
+          <path d="M60 95 C39 78, 39 46, 60 22 C81 46, 81 78, 60 95Z" fill="url(#portalBudGrad)" stroke="#c48d73" stroke-width="1.2" />
+          <path d="M60 95 C46 74, 49 42, 60 18 C71 42, 74 74, 60 95Z" fill="#ffffff" fill-opacity="0.45" stroke="#c48d73" stroke-width="0.9" />
+          <circle cx="60" cy="96" r="3.5" fill="#d49d46" />
+        </svg>
+      </div>
+
+      <p class="portal-eyebrow">MANDALA'S FAMILY INVITES YOU</p>
+      <h1 class="portal-title">Srimantham Ceremony</h1>
+      <p class="portal-name">of Niharika</p>
+
+      <button id="open-btn" class="btn-primary" type="button">
+        <span>Open Invitation</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="M13 6l6 6-6 6"></path>
+        </svg>
+      </button>
+
+      <p class="portal-hint">Tap to watch the flowers bloom &amp; lotus unfold</p>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. MAIN ANIMATED INVITATION CARD
+       ========================================================================= -->
+  <main id="invite-card" class="card-shell">
+
+    <!-- Ornate Geometric Rose-Gold Arch Frame -->
+    <svg class="arch-svg-layer" viewBox="0 0 400 780" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path class="draw-arch" d="M18 762 L18 148 C18 52, 96 18, 200 18 C304 18, 382 52, 382 148 L382 762 Z" stroke="#c48d73" stroke-width="1.6" stroke-opacity="0.85" />
+      <path class="draw-arch draw-arch-delay" d="M27 752 L27 154 C27 64, 102 28, 200 28 C298 28, 373 64, 373 154 L373 752 Z" stroke="#c48d73" stroke-width="0.9" stroke-opacity="0.55" />
+      <!-- Subtle geometric diamond crest at top -->
+      <path class="draw-arch draw-arch-delay" d="M182 28 L200 12 L218 28 L200 44 Z" stroke="#d49d46" stroke-width="1" stroke-opacity="0.65" />
+    </svg>
+
+    <!-- Growing Side Eucalyptus Vines (Left) -->
+    <svg class="side-vine-left" viewBox="0 0 44 400" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path class="vine-stroke vine-d2" d="M10 390 C28 320, 4 240, 22 170 C36 110, 12 50, 18 10" stroke="#4e6e5d" stroke-width="1.8" stroke-linecap="round" />
+      <g class="bloom bd-2">
+        <ellipse cx="20" cy="315" rx="8" ry="4.5" transform="rotate(-35 20 315)" fill="#789c87" opacity="0.8" />
+        <ellipse cx="14" cy="245" rx="8" ry="4.5" transform="rotate(30 14 245)" fill="#4e6e5d" opacity="0.75" />
+        <ellipse cx="26" cy="175" rx="8" ry="4.5" transform="rotate(-25 26 175)" fill="#89aa96" opacity="0.8" />
+        <ellipse cx="16" cy="105" rx="7" ry="4" transform="rotate(32 16 105)" fill="#789c87" opacity="0.8" />
+      </g>
+    </svg>
+
+    <!-- Growing Side Eucalyptus Vines (Right) -->
+    <svg class="side-vine-right" viewBox="0 0 44 400" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path class="vine-stroke vine-d2" d="M34 390 C16 320, 40 240, 22 170 C8 110, 32 50, 26 10" stroke="#4e6e5d" stroke-width="1.8" stroke-linecap="round" />
+      <g class="bloom bd-2">
+        <ellipse cx="24" cy="315" rx="8" ry="4.5" transform="rotate(35 24 315)" fill="#789c87" opacity="0.8" />
+        <ellipse cx="30" cy="245" rx="8" ry="4.5" transform="rotate(-30 30 245)" fill="#4e6e5d" opacity="0.75" />
+        <ellipse cx="18" cy="175" rx="8" ry="4.5" transform="rotate(25 18 175)" fill="#89aa96" opacity="0.8" />
+        <ellipse cx="28" cy="105" rx="7" ry="4" transform="rotate(-32 28 105)" fill="#789c87" opacity="0.8" />
+      </g>
+    </svg>
+
+    <!-- Top Botanical Arch Vines, Blooming Roses & Jasmine Buds -->
+    <div class="top-botanicals" aria-hidden="true">
+      <svg viewBox="0 0 400 135" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Main sweeping vines -->
+        <path class="vine-stroke vine-d1" d="M196 18 C136 18, 78 34, 34 86 C22 100, 16 116, 14 130" stroke="#4e6e5d" stroke-width="2" stroke-linecap="round" />
+        <path class="vine-stroke vine-d1" d="M204 18 C264 18, 322 34, 366 86 C378 100, 384 116, 386 130" stroke="#4e6e5d" stroke-width="2" stroke-linecap="round" />
+        <!-- Copper tendrils -->
+        <path class="vine-stroke vine-d3" d="M140 24 C102 40, 76 64, 58 92" stroke="#c48d73" stroke-width="1.2" stroke-linecap="round" />
+        <path class="vine-stroke vine-d3" d="M260 24 C298 40, 324 64, 342 92" stroke="#c48d73" stroke-width="1.2" stroke-linecap="round" />
+
+        <!-- Eucalyptus leaves (Left) -->
+        <g class="bloom bd-1">
+          <path d="M128 24 C115 10, 99 11, 95 22 C104 33, 119 31, 128 24Z" fill="#789c87" opacity="0.88" />
+          <path d="M78 46 C62 36, 48 41, 47 54 C60 61, 73 55, 78 46Z" fill="#4e6e5d" opacity="0.82" />
+          <path d="M44 76 C28 71, 18 80, 21 93 C34 95, 44 87, 44 76Z" fill="#89aa96" opacity="0.85" />
+          <path d="M162 20 C152 9, 140 10, 138 19 C145 26, 155 26, 162 20Z" fill="#89aa96" opacity="0.8" />
+        </g>
+
+        <!-- Eucalyptus leaves (Right) -->
+        <g class="bloom bd-1">
+          <path d="M272 24 C285 10, 301 11, 305 22 C296 33, 281 31, 272 24Z" fill="#789c87" opacity="0.88" />
+          <path d="M322 46 C338 36, 352 41, 353 54 C340 61, 327 55, 322 46Z" fill="#4e6e5d" opacity="0.82" />
+          <path d="M356 76 C372 71, 382 80, 379 93 C366 95, 356 87, 356 76Z" fill="#89aa96" opacity="0.85" />
+          <path d="M238 20 C248 9, 260 10, 262 19 C255 26, 245 26, 238 20Z" fill="#89aa96" opacity="0.8" />
+        </g>
+
+        <!-- Blooming Rose (Left Corner) -->
+        <g class="bloom bd-2" transform="translate(88, 36)">
+          <circle cx="0" cy="-8" r="8" fill="#f9dfe0" />
+          <circle cx="8" cy="-2" r="8" fill="#e8a0a4" opacity="0.92" />
+          <circle cx="5" cy="7" r="8" fill="#f9dfe0" />
+          <circle cx="-5" cy="7" r="8" fill="#e8a0a4" opacity="0.9" />
+          <circle cx="-8" cy="-2" r="8" fill="#f9dfe0" />
+          <circle cx="0" cy="0" r="4.5" fill="#d49d46" />
+        </g>
+
+        <!-- Blooming Rose (Right Corner) -->
+        <g class="bloom bd-2" transform="translate(312, 36)">
+          <circle cx="0" cy="-8" r="8" fill="#f9dfe0" />
+          <circle cx="8" cy="-2" r="8" fill="#e8a0a4" opacity="0.92" />
+          <circle cx="5" cy="7" r="8" fill="#f9dfe0" />
+          <circle cx="-5" cy="7" r="8" fill="#e8a0a4" opacity="0.9" />
+          <circle cx="-8" cy="-2" r="8" fill="#f9dfe0" />
+          <circle cx="0" cy="0" r="4.5" fill="#d49d46" />
+        </g>
+
+        <!-- Secondary Blossom (Left) -->
+        <g class="bloom bd-3" transform="translate(48, 70)">
+          <circle cx="0" cy="-5.5" r="5.5" fill="#fffaf5" stroke="#c48d73" stroke-width="0.6" />
+          <circle cx="5.5" cy="0" r="5.5" fill="#f9dfe0" />
+          <circle cx="0" cy="5.5" r="5.5" fill="#fffaf5" stroke="#c48d73" stroke-width="0.6" />
+          <circle cx="-5.5" cy="0" r="5.5" fill="#f9dfe0" />
+          <circle cx="0" cy="0" r="3" fill="#c48d73" />
+        </g>
+
+        <!-- Secondary Blossom (Right) -->
+        <g class="bloom bd-3" transform="translate(352, 70)">
+          <circle cx="0" cy="-5.5" r="5.5" fill="#fffaf5" stroke="#c48d73" stroke-width="0.6" />
+          <circle cx="5.5" cy="0" r="5.5" fill="#f9dfe0" />
+          <circle cx="0" cy="5.5" r="5.5" fill="#fffaf5" stroke="#c48d73" stroke-width="0.6" />
+          <circle cx="-5.5" cy="0" r="5.5" fill="#f9dfe0" />
+          <circle cx="0" cy="0" r="3" fill="#c48d73" />
+        </g>
+
+        <!-- Jasmine & Rose-Gold Buds -->
+        <circle class="bloom bd-4" cx="144" cy="24" r="3.8" fill="#fffdf9" stroke="#c48d73" stroke-width="1" />
+        <circle class="bloom bd-4" cx="256" cy="24" r="3.8" fill="#fffdf9" stroke="#c48d73" stroke-width="1" />
+        <circle class="bloom bd-5" cx="28" cy="100" r="4" fill="#e8a0a4" />
+        <circle class="bloom bd-5" cx="372" cy="100" r="4" fill="#e8a0a4" />
+      </svg>
+    </div>
+
+    <!-- Centerpiece Sacred Lotus -->
+    <div class="lotus-stage" aria-hidden="true">
+      <svg width="200" height="128" viewBox="0 0 220 135" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="lotusAuraGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fae39c" stop-opacity="0.55" />
+            <stop offset="55%" stop-color="#e8a0a4" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="#fbf6f0" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="lotusDeep" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f9dfe0" />
+            <stop offset="65%" stop-color="#e8a0a4" />
+            <stop offset="100%" stop-color="#c48d73" />
+          </linearGradient>
+          <linearGradient id="lotusLight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="70%" stop-color="#f4c2c5" />
+            <stop offset="100%" stop-color="#c48d73" />
+          </linearGradient>
+        </defs>
+
+        <!-- Halo glow -->
+        <circle class="lotus-halo" cx="110" cy="86" r="68" fill="url(#lotusAuraGrad)" />
+
+        <!-- Outer petals -->
+        <path class="lotus-petal lp-l3" d="M110 118 C82 98, 78 62, 110 30 C142 62, 138 98, 110 118Z" fill="url(#lotusDeep)" stroke="#c48d73" stroke-width="0.9" />
+        <path class="lotus-petal lp-r3" d="M110 118 C82 98, 78 62, 110 30 C142 62, 138 98, 110 118Z" fill="url(#lotusDeep)" stroke="#c48d73" stroke-width="0.9" />
+
+        <!-- Middle petals -->
+        <path class="lotus-petal lp-l2" d="M110 118 C86 96, 82 58, 110 26 C138 58, 134 96, 110 118Z" fill="url(#lotusLight)" stroke="#c48d73" stroke-width="0.9" />
+        <path class="lotus-petal lp-r2" d="M110 118 C86 96, 82 58, 110 26 C138 58, 134 96, 110 118Z" fill="url(#lotusLight)" stroke="#c48d73" stroke-width="0.9" />
+
+        <!-- Inner petals -->
+        <path class="lotus-petal lp-l1" d="M110 118 C90 94, 88 54, 110 24 C132 54, 130 94, 110 118Z" fill="url(#lotusDeep)" stroke="#c48d73" stroke-width="0.9" />
+        <path class="lotus-petal lp-r1" d="M110 118 C90 94, 88 54, 110 24 C132 54, 130 94, 110 118Z" fill="url(#lotusDeep)" stroke="#c48d73" stroke-width="0.9" />
+
+        <!-- Center petal -->
+        <path class="lotus-petal lp-c" d="M110 118 C95 90, 95 50, 110 20 C125 50, 125 90, 110 118Z" fill="url(#lotusLight)" stroke="#c48d73" stroke-width="1" />
+        <circle cx="110" cy="116" r="4.8" fill="#d49d46" />
+      </svg>
+    </div>
+
+    <!-- =========================================================================
+         3. FINALIZED INVITATION TEXT & DETAILS
+         ========================================================================= -->
+    <div class="invite-content">
+      <p class="reveal r1 brand-header">MANDALA'S</p>
+      <p class="reveal r2 welcome-line">Welcomes You to the</p>
+
+      <h2 class="reveal r3 event-title">SRIMANTHAM CEREMONY</h2>
+      <div class="reveal r3 of-divider">
+        <span class="line"></span>
+        <span>OF</span>
+        <span class="line"></span>
+      </div>
+
+      <h1 class="reveal r4 honoree-name">NIHARIKA</h1>
+
+      <!-- Rose-gold ornamental flourish -->
+      <div class="reveal r4 flourish" aria-hidden="true">
+        <svg width="170" height="20" viewBox="0 0 170 20" fill="none">
+          <path d="M8 10 H65 M105 10 H162" stroke="#c48d73" stroke-width="1" stroke-opacity="0.7" />
+          <path d="M85 3 C79 8, 79 12, 85 17 C91 12, 91 8, 85 3Z" fill="#e8a0a4" stroke="#c48d73" stroke-width="0.9" />
+          <circle cx="71" cy="10" r="2" fill="#d49d46" />
+          <circle cx="99" cy="10" r="2" fill="#d49d46" />
+        </svg>
+      </div>
+
+      <p class="reveal r5 blessing-text">
+        With love and blessings, we cordially invite you to celebrate this beautiful occasion and bless the mother-to-be.
+      </p>
+
+      <!-- Hosts -->
+      <div class="reveal r6 hosts-block">
+        <div class="section-tag">
+          <span class="line"></span>
+          <span>Invited By</span>
+          <span class="line"></span>
+        </div>
+        <p class="hosts-line">MANDALA VASANTHA &amp; CHERALU</p>
+        <p class="hosts-line">MANDALA NIHARIKA &amp; NAGENDRA BABU</p>
+      </div>
+
+      <!-- Venue (no 5th floor reference) -->
+      <div class="reveal r7 venue-box">
+        <div class="section-tag" style="margin-bottom:6px;">
+          <span class="line"></span>
+          <span>Venue</span>
+          <span class="line"></span>
+        </div>
+        <p class="venue-name">VIJAYA BANQUET HALL, PARINAYAM HALL</p>
+        <p class="venue-sub">Vijaya Grand, Uppal-Ramanthapur Road, Hyderabad</p>
+      </div>
+
+      <!-- Direct Google Maps CTA & Replay -->
+      <div class="reveal r8">
+        <a
+          class="map-link"
+          href="https://maps.app.goo.gl/z39g34UbJXvQ9fqB6?g_st=ac"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z" />
+          </svg>
+          <span>Open Location in Google Maps</span>
+        </a>
+        <br />
+        <button id="replay-btn" class="replay-btn" type="button">&#8635; Replay Animation</button>
+      </div>
+    </div>
+
+    <!-- Bottom Traditional Brass Oil Diyas -->
+    <div class="bottom-diyas" aria-hidden="true">
+      <!-- Left Diya -->
+      <svg class="diya-unit" viewBox="0 0 68 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="diyaGlowLeft" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fae39c" stop-opacity="0.85" />
+            <stop offset="55%" stop-color="#d49d46" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#d49d46" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle class="flame-aura" cx="34" cy="24" r="24" fill="url(#diyaGlowLeft)" />
+        <g class="flame-group">
+          <path d="M34 8 C27 19, 27 31, 34 33 C41 31, 41 19, 34 8Z" fill="#d49d46" />
+          <path d="M34 15 C30 22, 30 29, 34 30 C38 29, 38 22, 34 15Z" fill="#fff6d6" />
+        </g>
+        <path d="M12 40 C12 52, 22 56, 34 56 C46 56, 56 52, 56 40 Z" fill="#c48d73" stroke="#8a563f" stroke-width="1.2" />
+        <path d="M16 40 H52" stroke="#fae39c" stroke-width="1" stroke-opacity="0.6" />
+        <rect x="30" y="56" width="8" height="10" fill="#a86e55" />
+        <ellipse cx="34" cy="67" rx="14" ry="3.5" fill="#8a563f" />
+      </svg>
+
+      <!-- Bottom Floral Sprig -->
+      <svg width="110" height="34" viewBox="0 0 110 34" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:6px;">
+        <path class="vine-stroke vine-d3" d="M10 22 Q55 6 100 22" stroke="#4e6e5d" stroke-width="1.4" />
+        <g class="bloom bd-4">
+          <circle cx="55" cy="14" r="5" fill="#e8a0a4" />
+          <circle cx="55" cy="14" r="2.2" fill="#d49d46" />
+          <ellipse cx="36" cy="17" rx="6" ry="3" transform="rotate(-18 36 17)" fill="#789c87" />
+          <ellipse cx="74" cy="17" rx="6" ry="3" transform="rotate(18 74 17)" fill="#789c87" />
+        </g>
+      </svg>
+
+      <!-- Right Diya -->
+      <svg class="diya-unit" viewBox="0 0 68 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="diyaGlowRight" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fae39c" stop-opacity="0.85" />
+            <stop offset="55%" stop-color="#d49d46" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#d49d46" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle class="flame-aura" cx="34" cy="24" r="24" fill="url(#diyaGlowRight)" />
+        <g class="flame-group">
+          <path d="M34 8 C27 19, 27 31, 34 33 C41 31, 41 19, 34 8Z" fill="#d49d46" />
+          <path d="M34 15 C30 22, 30 29, 34 30 C38 29, 38 22, 34 15Z" fill="#fff6d6" />
+        </g>
+        <path d="M12 40 C12 52, 22 56, 34 56 C46 56, 56 52, 56 40 Z" fill="#c48d73" stroke="#8a563f" stroke-width="1.2" />
+        <path d="M16 40 H52" stroke="#fae39c" stroke-width="1" stroke-opacity="0.6" />
+        <rect x="30" y="56" width="8" height="10" fill="#a86e55" />
+        <ellipse cx="34" cy="67" rx="14" ry="3.5" fill="#8a563f" />
+      </svg>
+    </div>
+
+  </main>
+
+  <!-- =========================================================================
+       VANILLA JAVASCRIPT (Android-Safe, Zero External Dependencies)
+       ========================================================================= -->
+  <script>
+    (function () {
+      var portal = document.getElementById('portal-overlay');
+      var openBtn = document.getElementById('open-btn');
+      var replayBtn = document.getElementById('replay-btn');
+      var card = document.getElementById('invite-card');
+      var petalsLayer = document.getElementById('petals-layer');
+      var hasOpened = false;
+
+      function spawnPetals() {
+        if (!petalsLayer) return;
+        petalsLayer.innerHTML = '';
+        var count = 18;
+        for (var i = 0; i < count; i++) {
+          var p = document.createElement('div');
+          p.className = 'floating-petal';
+          var isGold = (i % 3 === 0);
+          var size = isGold ? (Math.random() * 4 + 3) : (Math.random() * 9 + 10);
+          p.style.left = (Math.random() * 96) + 'vw';
+          p.style.animationDuration = (Math.random() * 7 + 8) + 's';
+          p.style.animationDelay = (Math.random() * 5) + 's';
+
+          if (isGold) {
+            p.style.width = size + 'px';
+            p.style.height = size + 'px';
+            p.style.borderRadius = '50%';
+            p.style.background = '#d49d46';
+            p.style.boxShadow = '0 0 8px rgba(212, 157, 70, 0.85)';
+          } else {
+            p.style.width = size + 'px';
+            p.style.height = (size * 1.45) + 'px';
+            p.style.borderRadius = '80% 0 80% 0';
+            p.style.background = (i % 2 === 0)
+              ? 'linear-gradient(135deg, #f9dfe0, #e8a0a4)'
+              : 'linear-gradient(135deg, #fff3f0, #d8a58e)';
+          }
+          petalsLayer.appendChild(p);
+        }
+      }
+
+      function playInvitation() {
+        if (!card) return;
+        card.classList.remove('invite-active');
+        void card.offsetWidth;
+        card.classList.add('invite-active');
+        spawnPetals();
+      }
+
+      function handleOpen(e) {
+        if (e && e.preventDefault) e.preventDefault();
+        if (hasOpened) return;
+        hasOpened = true;
+        if (portal) portal.classList.add('portal-hidden');
+        setTimeout(playInvitation, 200);
+      }
+
+      function handleReplay(e) {
+        if (e && e.preventDefault) e.preventDefault();
+        if (window.scrollTo) {
+          window.scrollTo(0, 0);
+        }
+        playInvitation();
+      }
+
+      if (openBtn) {
+        openBtn.addEventListener('click', handleOpen);
+        openBtn.addEventListener('touchend', handleOpen);
+      }
+      if (replayBtn) {
+        replayBtn.addEventListener('click', handleReplay);
+      }
+    })();
+  </script>
+</body>
+</html>
